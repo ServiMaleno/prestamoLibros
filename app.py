@@ -30,6 +30,15 @@ if st.button("Registrar préstamo"):
         st.success("📖 Préstamo registrado exitosamente")
     else:
         st.warning("Por favor completa todos los campos.")
-
+        
+if st.button("Descargar CSV"):
+    csv = df.to_csv(index=False).encode('utf-8')
+    st.download_button(
+        label="Descargar CSV",
+        data=csv,
+        file_name='prestamos.csv',
+        mime='text/csv'
+    )
 st.subheader("📋 Historial de Préstamos")
+
 st.dataframe(df)
